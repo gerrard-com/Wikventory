@@ -2,103 +2,201 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Borrowing;
+use App\Models\BorrowingDetail;
+use App\Models\Category;
+use App\Models\Inventory;
+use App\Models\Maintenance;
+use App\Models\ReturnItem;
+use App\Models\StockTransaction;
+use Illuminate\Http\Request;
+
 class AdminPagesController extends Controller
 {
     public function inventories()
     {
-        $inventories = [
-            ['code' => 'INV-001', 'name' => 'Bola Basket Molten', 'category' => 'Olahraga', 'quantity' => 8, 'unit' => 'buah', 'condition' => 'Baik', 'condition_class' => 'status-success', 'location' => 'Gudang Olahraga'],
-            ['code' => 'INV-002', 'name' => 'Angklung', 'category' => 'Seni Budaya', 'quantity' => 4, 'unit' => 'set', 'condition' => 'Baik', 'condition_class' => 'status-success', 'location' => 'Ruang Seni'],
-            ['code' => 'INV-003', 'name' => 'Proyektor Epson', 'category' => 'Elektronik', 'quantity' => 3, 'unit' => 'unit', 'condition' => 'Rusak ringan', 'condition_class' => 'status-warning', 'location' => 'Ruang Multimedia'],
-            ['code' => 'INV-004', 'name' => 'Bola Futsal', 'category' => 'Olahraga', 'quantity' => 11, 'unit' => 'buah', 'condition' => 'Baik', 'condition_class' => 'status-success', 'location' => 'Gudang Olahraga'],
-        ];
+        $inventories = Inventory::with('category')
+            ->latest()
+            ->get();
 
         return view('admin.inventories', compact('inventories'));
     }
 
+    public function editInventoryPersonInCharge(Inventory $inventory)
+    {
+        $inventory->load('category');
+
+        return view('admin.inventories-edit-pj', [
+            'inventory' => $inventory,
+        ]);
+    }
+
+    public function updateInventoryPersonInCharge(Request $request, Inventory $inventory)
+    {
+        $validated = $request->validate([
+            'person_in_charge' => ['nullable', 'string', 'max:150'],
+        ]);
+
+        $inventory->update([
+            'person_in_charge' => $validated['person_in_charge'] ?: null,
+        ]);
+
+        return redirect()->route('inventories')->with('status', 'PJ barang berhasil diperbarui.');
+    }
+
     public function categories()
     {
-        $categories = [
-            ['name' => 'Olahraga', 'type' => 'Ekstrakurikuler', 'description' => 'Peralatan kegiatan olahraga sekolah.', 'inventory_count' => 12],
-            ['name' => 'Seni Budaya', 'type' => 'Seni budaya', 'description' => 'Peralatan seni dan budaya.', 'inventory_count' => 8],
-            ['name' => 'Elektronik', 'type' => 'Ekstrakurikuler', 'description' => 'Perangkat elektronik untuk kegiatan sekolah.', 'inventory_count' => 6],
-        ];
+        $categories = Category::withCount('inventories')
+            ->latest()
+            ->get();
 
         return view('admin.categories', compact('categories'));
     }
 
     public function stockTransactions()
     {
-        $transactions = [
-            ['code' => 'STK-0142', 'item' => 'Bola Futsal', 'type' => 'Masuk', 'type_class' => 'status-success', 'quantity' => 2, 'user' => 'Admin Sarpras', 'date' => '22 Nov 2026', 'description' => 'Pengadaan barang baru'],
-            ['code' => 'STK-0141', 'item' => 'Bola Basket Molten', 'type' => 'Keluar', 'type_class' => 'status-warning', 'quantity' => 1, 'user' => 'Admin Sarpras', 'date' => '21 Nov 2026', 'description' => 'Penyesuaian stok'],
-            ['code' => 'STK-0140', 'item' => 'Angklung', 'type' => 'Masuk', 'type_class' => 'status-success', 'quantity' => 1, 'user' => 'Admin Sarpras', 'date' => '20 Nov 2026', 'description' => 'Pengembalian barang layak pakai'],
-        ];
+        $transactions = StockTransaction::with(['inventory', 'user'])
+            ->latest()
+            ->get();
 
-        return view('admin.stock-transactions', compact('transactions'));
+        $inventoryOptions = Inventory::orderBy('name')->get();
+
+        return view('admin.stock-transactions', compact('transactions', 'inventoryOptions'));
     }
 
     public function borrowings()
     {
-        $borrowings = [
-            ['code' => 'PIN-0144', 'borrower' => 'Alya Putri', 'item' => 'Angklung · 1 set', 'borrow_date' => '25 Nov 2026', 'return_date' => '27 Nov 2026', 'purpose' => 'Latihan pentas seni', 'status' => 'Menunggu', 'status_class' => 'status-warning'],
-            ['code' => 'PIN-0143', 'borrower' => 'Rizky Aditya', 'item' => 'Bola Basket · 2 buah', 'borrow_date' => '24 Nov 2026', 'return_date' => '26 Nov 2026', 'purpose' => 'Latihan ekstrakurikuler', 'status' => 'Disetujui', 'status_class' => 'status-info'],
-            ['code' => 'PIN-0142', 'borrower' => 'Nadia Putri', 'item' => 'Proyektor Epson · 1 unit', 'borrow_date' => '20 Nov 2026', 'return_date' => '20 Nov 2026', 'purpose' => 'Presentasi kelas', 'status' => 'Dipinjam', 'status_class' => 'status-primary'],
-            ['code' => 'PIN-0141', 'borrower' => 'Dimas Saputra', 'item' => 'Bola Futsal · 1 buah', 'borrow_date' => '18 Nov 2026', 'return_date' => '19 Nov 2026', 'purpose' => 'Latihan futsal', 'status' => 'Selesai', 'status_class' => 'status-success'],
-        ];
+        $borrowings = Borrowing::with(['user', 'details.inventory'])
+            ->latest()
+            ->get();
 
         return view('admin.borrowings', compact('borrowings'));
     }
 
     public function returns()
     {
-        $returns = [
-            ['code' => 'KMB-0138', 'borrower' => 'Dimas Saputra', 'item' => 'Bola Futsal · 1 buah', 'date' => '19 Nov 2026', 'condition' => 'Baik', 'condition_class' => 'status-success', 'notes' => 'Barang kembali lengkap.', 'confirmed_by' => 'Admin Sarpras'],
-            ['code' => 'KMB-0137', 'borrower' => 'Nadia Putri', 'item' => 'Tripod Kamera · 1 unit', 'date' => '18 Nov 2026', 'condition' => 'Rusak ringan', 'condition_class' => 'status-warning', 'notes' => 'Pengunci kaki tripod longgar.', 'confirmed_by' => 'Admin Sarpras'],
-        ];
+        $returns = ReturnItem::with(['borrowing.user', 'borrowingDetail.inventory', 'confirmedBy'])
+            ->latest()
+            ->get();
 
-        return view('admin.returns', compact('returns'));
+        $borrowings = Borrowing::where('status', 'borrowed')
+            ->with(['user', 'details.inventory', 'details.returns'])
+            ->get();
+        $returnableDetails = [];
+
+        foreach ($borrowings as $borrowing) {
+            foreach ($borrowing->details as $detail) {
+                $remainingQuantity = $detail->quantity - $detail->returns->sum('quantity');
+
+                if ($remainingQuantity > 0) {
+                    $returnableDetails[] = [
+                        'id' => $detail->id,
+                        'label' => 'PIN-'.str_pad((string) $borrowing->id, 4, '0', STR_PAD_LEFT)
+                            .' · '.($borrowing->user?->name ?? 'Pengguna')
+                            .' · '.($detail->inventory?->name ?? 'Barang')
+                            .' · sisa '.$remainingQuantity.' '.($detail->inventory?->unit ?? 'unit'),
+                    ];
+                }
+            }
+        }
+
+        return view('admin.returns', compact('returns', 'returnableDetails'));
     }
 
     public function maintenances()
     {
-        $maintenances = [
-            ['code' => 'MNT-0021', 'item' => 'Proyektor Epson', 'quantity' => 1, 'description' => 'Gambar terlihat redup saat digunakan.', 'repair_action' => 'Pemeriksaan lampu proyektor', 'status' => 'Diperiksa', 'status_class' => 'status-warning', 'date' => '22 Nov 2026'],
-            ['code' => 'MNT-0020', 'item' => 'Tripod Kamera', 'quantity' => 1, 'description' => 'Pengunci kaki tripod longgar.', 'repair_action' => 'Pengencangan pengunci', 'status' => 'Diperbaiki', 'status_class' => 'status-info', 'date' => '20 Nov 2026'],
-            ['code' => 'MNT-0019', 'item' => 'Mikrofon Wireless', 'quantity' => 2, 'description' => 'Pemeriksaan rutin perangkat.', 'repair_action' => 'Pembersihan dan uji suara', 'status' => 'Selesai', 'status_class' => 'status-success', 'date' => '17 Nov 2026'],
-        ];
+        $maintenances = Maintenance::with('inventory')
+            ->latest()
+            ->get();
 
-        return view('admin.maintenances', compact('maintenances'));
+        $inventoryOptions = Inventory::where('quantity', '>', 0)
+            ->orderBy('name')
+            ->get();
+
+        return view('admin.maintenances', compact('maintenances', 'inventoryOptions'));
     }
 
     public function reports()
     {
+        $availableUnits = (int) Inventory::sum('quantity');
+        $borrowedDetails = BorrowingDetail::whereHas('borrowing', function ($query) {
+            $query->where('status', 'borrowed');
+        })
+            ->withSum('returns', 'quantity')
+            ->get();
+        $borrowedUnits = 0;
+
+        foreach ($borrowedDetails as $detail) {
+            $borrowedUnits += max($detail->quantity - (int) $detail->returns_sum_quantity, 0);
+        }
+
+        $maintenanceUnits = (int) Maintenance::whereIn('status', ['diperiksa', 'diperbaiki'])->sum('quantity');
+        $totalStock = $availableUnits + $borrowedUnits + $maintenanceUnits;
+        $categories = Category::count();
+        $transactionsThisMonth = StockTransaction::whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->count();
+        $completedBorrowings = Borrowing::where('status', 'returned')->count();
+        $needRepair = Maintenance::whereIn('status', ['diperiksa', 'diperbaiki'])->count();
+
         $reportStatistics = [
-            ['label' => 'Total barang', 'value' => '26', 'caption' => 'Tersebar di 3 kategori'],
-            ['label' => 'Transaksi bulan ini', 'value' => '18', 'caption' => 'Stok masuk dan keluar'],
-            ['label' => 'Peminjaman selesai', 'value' => '12', 'caption' => 'Pada November 2026'],
-            ['label' => 'Perlu perbaikan', 'value' => '2', 'caption' => 'Sedang ditangani'],
+            ['label' => 'Total barang', 'value' => (string) $totalStock, 'caption' => 'Tersebar di '.$categories.' kategori'],
+            ['label' => 'Transaksi bulan ini', 'value' => (string) $transactionsThisMonth, 'caption' => 'Stok masuk dan keluar'],
+            ['label' => 'Peminjaman selesai', 'value' => (string) $completedBorrowings, 'caption' => 'Total peminjaman selesai'],
+            ['label' => 'Perlu perbaikan', 'value' => (string) $needRepair, 'caption' => 'Sedang ditangani'],
         ];
 
-        $reportRows = [
-            ['date' => '22 Nov 2026', 'activity' => 'Stok masuk', 'item' => 'Bola Futsal', 'quantity' => '+2', 'user' => 'Admin Sarpras'],
-            ['date' => '21 Nov 2026', 'activity' => 'Peminjaman', 'item' => 'Bola Basket Molten', 'quantity' => '-2', 'user' => 'Rizky Aditya'],
-            ['date' => '20 Nov 2026', 'activity' => 'Pengembalian', 'item' => 'Tripod Kamera', 'quantity' => '+1', 'user' => 'Nadia Putri'],
-            ['date' => '19 Nov 2026', 'activity' => 'Maintenance', 'item' => 'Proyektor Epson', 'quantity' => '1 unit', 'user' => 'Admin Sarpras'],
-        ];
+        $reportRows = StockTransaction::with(['inventory', 'user'])
+            ->latest()
+            ->limit(10)
+            ->get();
 
         return view('admin.reports', compact('reportStatistics', 'reportRows'));
     }
 
     public function settings()
     {
+        $user = auth()->user();
+
         $profile = [
-            'name' => 'Admin Sarpras',
-            'email' => 'sarpras@smkwikrama.sch.id',
-            'role' => 'Administrator',
+            'name' => $user?->name ?? '-',
+            'nis' => $user?->nis ?? '-',
+            'email' => $user?->email ?? '-',
+            'role' => $this->roleLabel($user?->role),
             'school' => 'SMK Wikrama Bogor',
         ];
 
         return view('admin.settings', compact('profile'));
+    }
+
+    public function availableItems()
+    {
+        $items = Inventory::with('category')
+            ->where('quantity', '>', 0)
+            ->orderBy('name')
+            ->get();
+
+        return view('user.available-items', compact('items'));
+    }
+
+    private function roleLabel(?string $role): string
+    {
+        if ($role === 'admin') {
+            return 'Administrator';
+        }
+
+        if ($role === 'guru_pembimbing') {
+            return 'Guru Pembimbing';
+        }
+
+        if ($role === 'guru') {
+            return 'Guru';
+        }
+
+        if ($role === 'siswa') {
+            return 'Siswa';
+        }
+
+        return '-';
     }
 }

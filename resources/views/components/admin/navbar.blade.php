@@ -12,19 +12,21 @@
     <div class="topbar-profile">
         <button class="notification-button" type="button" aria-label="Notifikasi">
             @include('components.admin.icon', ['name' => 'bell'])
-            <span class="notification-dot"></span>
         </button>
         @if (auth()->check())
+            @php
+                $roleLabels = ['admin' => 'Administrator', 'guru_pembimbing' => 'Guru Pembimbing', 'guru' => 'Guru', 'siswa' => 'Siswa'];
+            @endphp
             <span class="profile-avatar" aria-hidden="true">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
             <span class="profile-copy">
                 <strong>{{ auth()->user()->name }}</strong>
-                <small>Administrator</small>
+                <small>{{ $roleLabels[auth()->user()->role] ?? auth()->user()->role }}</small>
             </span>
         @else
-            <span class="profile-avatar" aria-hidden="true">PV</span>
+            <span class="profile-avatar" aria-hidden="true">AS</span>
             <span class="profile-copy">
-                <strong>Pratinjau lokal</strong>
-                <small>Mode development</small>
+                <strong>Admin Sarpras</strong>
+                <small>SMK Wikrama Bogor</small>
             </span>
         @endif
         <button class="profile-menu-button" type="button" aria-label="Menu profil">

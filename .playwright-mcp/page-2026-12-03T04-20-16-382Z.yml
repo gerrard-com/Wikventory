@@ -1,0 +1,239 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e4]:
+      - generic [ref=f2e5]: Internal Server Error
+      - button "Copy as Markdown" [ref=f2e11] [cursor=pointer]
+    - generic [ref=f2e18]:
+      - generic [ref=f2e19]:
+        - heading "Illuminate\\Encryption\\MissingAppKeyException" [level=1] [ref=f2e20]
+        - generic [ref=f2e21]: vendor\laravel\framework\src\Illuminate\Encryption\EncryptionServiceProvider.php:83
+        - paragraph [ref=f2e23]: No application encryption key has been specified.
+      - generic [ref=f2e24]:
+        - generic [ref=f2e25]:
+          - generic [ref=f2e26]:
+            - generic [ref=f2e27]: LARAVEL
+            - generic [ref=f2e28]: 13.43.0
+          - generic [ref=f2e29]:
+            - generic [ref=f2e30]: PHP
+            - generic [ref=f2e31]: 8.3.32
+        - generic [ref=f2e32]: UNHANDLED
+        - generic [ref=f2e36]: CODE 0
+      - generic [ref=f2e38]:
+        - generic [ref=f2e39]: "500"
+        - generic [ref=f2e43]: GET
+        - generic [ref=f2e47]: http://127.0.0.1:8765
+        - button [ref=f2e48] [cursor=pointer]
+    - generic [ref=f2e53]:
+      - generic [ref=f2e54]:
+        - heading "Exception trace" [level=3] [ref=f2e60]
+        - generic [ref=f2e61]:
+          - generic [ref=f2e63] [cursor=pointer]:
+            - generic [ref=f2e68]: 51 vendor frames
+            - button [ref=f2e69]
+          - generic [ref=f2e74]:
+            - generic [ref=f2e75] [cursor=pointer]:
+              - generic [ref=f2e78]:
+                - code [ref=f2e82]:
+                  - generic [ref=f2e83]: Illuminate\Foundation\Application->handleRequest(object(Illuminate\Http\Request))
+                - generic [ref=f2e84]: public\index.php:20
+              - button [ref=f2e87]
+            - code [ref=f2e96]:
+              - generic [ref=f2e97]: "15"
+              - generic [ref=f2e98]: 16// Bootstrap Laravel and handle the request...
+              - generic [ref=f2e99]: 17/** @var Application $app */
+              - generic [ref=f2e100]: 18$app = require_once __DIR__.'/../bootstrap/app.php';
+              - generic [ref=f2e101]: "19"
+              - generic [ref=f2e102]: 20$app->handleRequest(Request::capture());
+              - generic [ref=f2e103]: "21"
+          - generic [ref=f2e105] [cursor=pointer]:
+            - generic [ref=f2e110]: 1 vendor frame
+            - button [ref=f2e111]
+      - generic [ref=f2e116]:
+        - heading "Queries" [level=3] [ref=f2e122]
+        - generic [ref=f2e123]: // No queries executed
+    - generic [ref=f2e126]:
+      - generic [ref=f2e127]:
+        - heading "Headers" [level=2] [ref=f2e128]
+        - generic [ref=f2e129]:
+          - generic [ref=f2e130]:
+            - generic [ref=f2e131]: host
+            - generic [ref=f2e133]: 127.0.0.1:8765
+          - generic [ref=f2e134]:
+            - generic [ref=f2e135]: connection
+            - generic [ref=f2e137]: keep-alive
+          - generic [ref=f2e138]:
+            - generic [ref=f2e139]: sec-ch-ua
+            - generic [ref=f2e141]: "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+          - generic [ref=f2e142]:
+            - generic [ref=f2e143]: sec-ch-ua-mobile
+            - generic [ref=f2e145]: "?0"
+          - generic [ref=f2e146]:
+            - generic [ref=f2e147]: sec-ch-ua-platform
+            - generic [ref=f2e149]: "\"Windows\""
+          - generic [ref=f2e150]:
+            - generic [ref=f2e151]: upgrade-insecure-requests
+            - generic [ref=f2e153]: "1"
+          - generic [ref=f2e154]:
+            - generic [ref=f2e155]: user-agent
+            - generic [ref=f2e157]: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+          - generic [ref=f2e158]:
+            - generic [ref=f2e159]: accept
+            - generic [ref=f2e161]: text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+          - generic [ref=f2e162]:
+            - generic [ref=f2e163]: sec-fetch-site
+            - generic [ref=f2e165]: none
+          - generic [ref=f2e166]:
+            - generic [ref=f2e167]: sec-fetch-mode
+            - generic [ref=f2e169]: navigate
+          - generic [ref=f2e170]:
+            - generic [ref=f2e171]: sec-fetch-user
+            - generic [ref=f2e173]: "?1"
+          - generic [ref=f2e174]:
+            - generic [ref=f2e175]: sec-fetch-dest
+            - generic [ref=f2e177]: document
+          - generic [ref=f2e178]:
+            - generic [ref=f2e179]: accept-encoding
+            - generic [ref=f2e181]: gzip, deflate, br, zstd
+          - generic [ref=f2e182]:
+            - generic [ref=f2e183]: accept-language
+            - generic [ref=f2e185]: en-US,en;q=0.9
+          - generic [ref=f2e186]:
+            - generic [ref=f2e187]: cookie
+            - generic [ref=f2e189]: XSRF-TOKEN=eyJpdiI6ImFaNlJPYTcxTzI2K0dKWEZXdWJBK3c9PSIsInZhbHVlIjoib0JZVGxuZ2FsUElqNG5GWkpwSjdRQUU1NkMyMlBrWTNDZUQ2Wk5pcW1HNVBIQ0RIdWZUWDM1bWhnVnRuby9hT0kybmtWTUtsVGtudGFuQ1UrV2R2cGY2UHROWFA2a0Q2enVuaGE1NnhsRzJ1bGlnMGREVFRsOXM2TGkrK2dnU3ciLCJtYWMiOiJiN2U2MTQzY2VjZDZkYWE5ODVjMTY4NTJiOWJhNmFlYzUzMmFjNjE2M2M2N2YzNDAwODVkZWIwN2E4MWRiZDk5IiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6ImFnNDEwNjlIaVZsS0ZaKzRCcnVYM0E9PSIsInZhbHVlIjoiTWYxdnNsN0tBNVZDTlVmckhFYzRtbkNhV3FSa0pTZlFjVkpHWkpiRDFKb1BjVU54NjJ5NlNVbC85ZE9DSWlFRjNibnB3akZuMjBMLzBOSEVRNG9LYWprL3FONkZzUGR5WnNCSTY5eTJUMUcwam1qVlRsME1jVmQ5ZlNnSXNiQ3ciLCJtYWMiOiJkN2ZkYmM2Y2U0Yjc4MTZiZGI1YzdlMGE1MzU2OGI0NjEzZjM2YmFkNDY3MDA4OTQzM2QyZjFkMjBjYmNiMDQ3IiwidGFnIjoiIn0%3D
+      - generic [ref=f2e190]:
+        - heading "Body" [level=2] [ref=f2e191]
+        - generic [ref=f2e192]: // No request body
+      - generic [ref=f2e193]:
+        - heading "Routing" [level=2] [ref=f2e194]
+        - generic [ref=f2e195]:
+          - generic [ref=f2e196]:
+            - generic [ref=f2e197]: controller
+            - generic [ref=f2e199]: App\Http\Controllers\DashboardController@index
+          - generic [ref=f2e200]:
+            - generic [ref=f2e201]: route name
+            - generic [ref=f2e203]: home
+          - generic [ref=f2e204]:
+            - generic [ref=f2e205]: middleware
+            - generic [ref=f2e207]: web, auth
+      - generic [ref=f2e208]:
+        - heading "Routing parameters" [level=2] [ref=f2e209]
+        - generic [ref=f2e210]: // No routing parameters
+  - generic [ref=f2e6291]:
+    - generic [ref=f2e6293]:
+      - generic [ref=f2e6294]: Internal Server Error
+      - button "Copy as Markdown" [ref=f2e6300] [cursor=pointer]
+    - generic [ref=f2e6307]:
+      - generic [ref=f2e6308]:
+        - heading "Illuminate\\Encryption\\MissingAppKeyException" [level=1] [ref=f2e6309]
+        - generic [ref=f2e6310]: vendor\laravel\framework\src\Illuminate\Encryption\EncryptionServiceProvider.php:83
+        - paragraph [ref=f2e6312]: No application encryption key has been specified.
+      - generic [ref=f2e6313]:
+        - generic [ref=f2e6314]:
+          - generic [ref=f2e6315]:
+            - generic [ref=f2e6316]: LARAVEL
+            - generic [ref=f2e6317]: 13.43.0
+          - generic [ref=f2e6318]:
+            - generic [ref=f2e6319]: PHP
+            - generic [ref=f2e6320]: 8.3.32
+        - generic [ref=f2e6321]: UNHANDLED
+        - generic [ref=f2e6325]: CODE 0
+      - generic [ref=f2e6327]:
+        - generic [ref=f2e6328]: "500"
+        - generic [ref=f2e6332]: GET
+        - generic [ref=f2e6336]: http://127.0.0.1:8765
+        - button [ref=f2e6337] [cursor=pointer]
+    - generic [ref=f2e6342]:
+      - generic [ref=f2e6343]:
+        - heading "Exception trace" [level=3] [ref=f2e6349]
+        - generic [ref=f2e6350]:
+          - generic [ref=f2e6352] [cursor=pointer]:
+            - generic [ref=f2e6357]: 20 vendor frames
+            - button [ref=f2e6358]
+          - generic [ref=f2e6363]:
+            - generic [ref=f2e6364] [cursor=pointer]:
+              - generic [ref=f2e6367]:
+                - code [ref=f2e6371]:
+                  - generic [ref=f2e6372]: Illuminate\Foundation\Application->handleRequest(object(Illuminate\Http\Request))
+                - generic [ref=f2e6373]: public\index.php:20
+              - button [ref=f2e6376]
+            - code [ref=f2e6385]:
+              - generic [ref=f2e6386]: "15"
+              - generic [ref=f2e6387]: 16// Bootstrap Laravel and handle the request...
+              - generic [ref=f2e6388]: 17/** @var Application $app */
+              - generic [ref=f2e6389]: 18$app = require_once __DIR__.'/../bootstrap/app.php';
+              - generic [ref=f2e6390]: "19"
+              - generic [ref=f2e6391]: 20$app->handleRequest(Request::capture());
+              - generic [ref=f2e6392]: "21"
+          - generic [ref=f2e6394] [cursor=pointer]:
+            - generic [ref=f2e6399]: 1 vendor frame
+            - button [ref=f2e6400]
+      - generic [ref=f2e6405]:
+        - heading "Queries" [level=3] [ref=f2e6411]
+        - generic [ref=f2e6412]: // No queries executed
+    - generic [ref=f2e6415]:
+      - generic [ref=f2e6416]:
+        - heading "Headers" [level=2] [ref=f2e6417]
+        - generic [ref=f2e6418]:
+          - generic [ref=f2e6419]:
+            - generic [ref=f2e6420]: host
+            - generic [ref=f2e6422]: 127.0.0.1:8765
+          - generic [ref=f2e6423]:
+            - generic [ref=f2e6424]: connection
+            - generic [ref=f2e6426]: keep-alive
+          - generic [ref=f2e6427]:
+            - generic [ref=f2e6428]: sec-ch-ua
+            - generic [ref=f2e6430]: "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+          - generic [ref=f2e6431]:
+            - generic [ref=f2e6432]: sec-ch-ua-mobile
+            - generic [ref=f2e6434]: "?0"
+          - generic [ref=f2e6435]:
+            - generic [ref=f2e6436]: sec-ch-ua-platform
+            - generic [ref=f2e6438]: "\"Windows\""
+          - generic [ref=f2e6439]:
+            - generic [ref=f2e6440]: upgrade-insecure-requests
+            - generic [ref=f2e6442]: "1"
+          - generic [ref=f2e6443]:
+            - generic [ref=f2e6444]: user-agent
+            - generic [ref=f2e6446]: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+          - generic [ref=f2e6447]:
+            - generic [ref=f2e6448]: accept
+            - generic [ref=f2e6450]: text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+          - generic [ref=f2e6451]:
+            - generic [ref=f2e6452]: sec-fetch-site
+            - generic [ref=f2e6454]: none
+          - generic [ref=f2e6455]:
+            - generic [ref=f2e6456]: sec-fetch-mode
+            - generic [ref=f2e6458]: navigate
+          - generic [ref=f2e6459]:
+            - generic [ref=f2e6460]: sec-fetch-user
+            - generic [ref=f2e6462]: "?1"
+          - generic [ref=f2e6463]:
+            - generic [ref=f2e6464]: sec-fetch-dest
+            - generic [ref=f2e6466]: document
+          - generic [ref=f2e6467]:
+            - generic [ref=f2e6468]: accept-encoding
+            - generic [ref=f2e6470]: gzip, deflate, br, zstd
+          - generic [ref=f2e6471]:
+            - generic [ref=f2e6472]: accept-language
+            - generic [ref=f2e6474]: en-US,en;q=0.9
+          - generic [ref=f2e6475]:
+            - generic [ref=f2e6476]: cookie
+            - generic [ref=f2e6478]: XSRF-TOKEN=eyJpdiI6ImFaNlJPYTcxTzI2K0dKWEZXdWJBK3c9PSIsInZhbHVlIjoib0JZVGxuZ2FsUElqNG5GWkpwSjdRQUU1NkMyMlBrWTNDZUQ2Wk5pcW1HNVBIQ0RIdWZUWDM1bWhnVnRuby9hT0kybmtWTUtsVGtudGFuQ1UrV2R2cGY2UHROWFA2a0Q2enVuaGE1NnhsRzJ1bGlnMGREVFRsOXM2TGkrK2dnU3ciLCJtYWMiOiJiN2U2MTQzY2VjZDZkYWE5ODVjMTY4NTJiOWJhNmFlYzUzMmFjNjE2M2M2N2YzNDAwODVkZWIwN2E4MWRiZDk5IiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6ImFnNDEwNjlIaVZsS0ZaKzRCcnVYM0E9PSIsInZhbHVlIjoiTWYxdnNsN0tBNVZDTlVmckhFYzRtbkNhV3FSa0pTZlFjVkpHWkpiRDFKb1BjVU54NjJ5NlNVbC85ZE9DSWlFRjNibnB3akZuMjBMLzBOSEVRNG9LYWprL3FONkZzUGR5WnNCSTY5eTJUMUcwam1qVlRsME1jVmQ5ZlNnSXNiQ3ciLCJtYWMiOiJkN2ZkYmM2Y2U0Yjc4MTZiZGI1YzdlMGE1MzU2OGI0NjEzZjM2YmFkNDY3MDA4OTQzM2QyZjFkMjBjYmNiMDQ3IiwidGFnIjoiIn0%3D
+      - generic [ref=f2e6479]:
+        - heading "Body" [level=2] [ref=f2e6480]
+        - generic [ref=f2e6481]: // No request body
+      - generic [ref=f2e6482]:
+        - heading "Routing" [level=2] [ref=f2e6483]
+        - generic [ref=f2e6484]:
+          - generic [ref=f2e6485]:
+            - generic [ref=f2e6486]: controller
+            - generic [ref=f2e6488]: App\Http\Controllers\DashboardController@index
+          - generic [ref=f2e6489]:
+            - generic [ref=f2e6490]: route name
+            - generic [ref=f2e6492]: home
+          - generic [ref=f2e6493]:
+            - generic [ref=f2e6494]: middleware
+            - generic [ref=f2e6496]: web, auth
+      - generic [ref=f2e6497]:
+        - heading "Routing parameters" [level=2] [ref=f2e6498]
+        - generic [ref=f2e6499]: // No routing parameters

@@ -10,13 +10,13 @@
 
     <section class="welcome-banner" aria-label="Ringkasan pengajuan">
         <div>
-            <h2>Selamat datang, Admin Sarpras</h2>
-            <p>2 pengajuan menunggu ditinjau. Pastikan stok tersedia sebelum menyetujui.</p>
+            <h2>Selamat datang, {{ auth()->user()?->name ?? 'Pengguna' }}</h2>
+            <p>{{ collect($recentRequests)->count() }} pengajuan terbaru ditampilkan. Pastikan data inventaris selalu diperbarui.</p>
         </div>
-        <a class="banner-action" href="#pengajuan">Tinjau pengajuan</a>
+        <a class="banner-action" href="#pengajuan">Lihat pengajuan</a>
     </section>
 
-    <section class="stats-grid" aria-label="Statistik inventaris">
+    <section class="stats-grid dashboard-stats" aria-label="Statistik inventaris dan peminjaman">
         @foreach ($statistics as $statistic)
             @include('components.admin.stat-card', $statistic)
         @endforeach
@@ -27,17 +27,16 @@
             <div class="panel-heading">
                 <div>
                     <h2>Aktivitas peminjaman</h2>
-                    <p>Jumlah pengajuan per bulan · Juli–September 2026</p>
+                    <p>Jumlah pengajuan per bulan · 6 bulan terakhir</p>
                 </div>
             </div>
-            <div class="activity-chart" role="img" aria-label="Jumlah pengajuan: Juli 8 dan 11, Agustus 14 dan 18, September 12 dan 16">
-                @foreach ($borrowingActivity as $point)
-                    <div class="chart-column">
-                        <span class="chart-count" style="bottom: {{ $point['height'] + 22 }}px">{{ $point['count'] }}</span>
-                        <div class="chart-bar {{ $loop->last ? 'chart-bar-highlight' : '' }}" style="height: {{ $point['height'] }}px"></div>
-                        <span class="chart-label">{{ $point['label'] }}</span>
-                    </div>
-                @endforeach
+            <div class="activity-chart">
+                <canvas
+                    id="borrowing-activity-chart"
+                    role="img"
+                    aria-label="Jumlah pengajuan selama enam bulan terakhir: {{ collect($borrowingActivity)->map(fn ($point) => $point['label'].': '.$point['count'])->implode(', ') }}"
+                ></canvas>
+                <script type="application/json" id="borrowing-activity-data">@json($borrowingActivity)</script>
             </div>
         </article>
 
@@ -45,7 +44,7 @@
             <div class="panel-heading">
                 <div>
                     <h2>Kondisi inventaris</h2>
-                    <p>26 unit tercatat dalam kondisi baik</p>
+                    <p>Ringkasan kondisi barang berdasarkan data inventaris.</p>
                 </div>
             </div>
             <div class="condition-list">
@@ -59,7 +58,7 @@
         </article>
     </section>
 
-    <p class="pending-note">Menunggu persetujuan: 2 pengajuan. Pengajuan belum mengurangi stok sebelum penyerahan dikonfirmasi.</p>
+    <p class="pending-note">Pengajuan belum mengurangi stok sebelum penyerahan dikonfirmasi.</p>
 
     <section class="panel requests-panel" id="pengajuan">
         <div class="panel-heading requests-heading">
@@ -77,7 +76,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($recentRequests as $request)
+                    @forelse ($recentRequests as $request)
                         <tr>
                             <td>
                                 <strong>{{ $request['id'] }}</strong>
@@ -86,9 +85,19 @@
                             <td>{{ $request['item'] }}</td>
                             <td>{{ $request['dates'] }}</td>
                             <td><span class="status-badge">{{ $request['status'] }}</span></td>
-                            <td><a class="table-action" href="#pengajuan">Tinjau</a></td>
+                            <td>
+                                @if (in_array(auth()->user()?->role, ['admin', 'guru_pembimbing', 'guru'], true))
+                                    <a class="table-action" href="{{ route('borrowings.show', $request['borrowing_id']) }}">Tinjau</a>
+                                @else
+                                    <span>-</span>
+                                @endif
+                            </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="5" class="empty-state">Belum ada pengajuan.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
@@ -100,13 +109,15 @@
             <h2>Aktivitas dan transaksi terbaru</h2>
         </div>
         <ul class="latest-activity-list">
-            @foreach ($recentActivity as $activity)
+            @forelse ($recentActivity as $activity)
                 <li>
                     <time>{{ $activity['date'] }}</time>
                     <span>·</span>
                     <p>{{ $activity['description'] }}</p>
                 </li>
-            @endforeach
+            @empty
+                <li class="empty-state">Belum ada aktivitas.</li>
+            @endforelse
         </ul>
     </section>
 @endsection

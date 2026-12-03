@@ -7,9 +7,22 @@
     <section class="page-heading">
         <h1>Kategori barang</h1>
         <p>Kelompokkan inventaris berdasarkan jenis kegiatan sekolah.</p>
+        <a href="{{ route('categories.create') }}" class="btn btn-primary" style="margin-top:12px;">Tambah kategori</a>
     </section>
 
-    <div class="module-note">Data contoh untuk tampilan awal. Pengelolaan kategori belum terhubung ke database.</div>
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <section class="panel module-panel">
         <div class="module-toolbar">
@@ -27,17 +40,30 @@
                         <th>Jenis</th>
                         <th>Deskripsi</th>
                         <th>Jumlah inventaris</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($categories as $category)
+                    @forelse($categories as $category)
                         <tr>
-                            <td><strong>{{ $category['name'] }}</strong></td>
-                            <td>{{ $category['type'] }}</td>
-                            <td>{{ $category['description'] }}</td>
-                            <td>{{ $category['inventory_count'] }} barang</td>
+                            <td><strong>{{ $category->name }}</strong></td>
+                            <td>{{ $category->type }}</td>
+                            <td>{{ $category->description ?? '-' }}</td>
+                            <td>{{ $category->inventories_count }} barang</td>
+                            <td>
+                                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                    <a class="table-action" href="{{ route('categories.edit', $category->id) }}">Ubah</a>
+                                    <form action="{{ route('categories.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Hapus kategori ini? Kategori yang masih digunakan tidak dapat dihapus.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="5" class="empty-state">Belum ada data.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

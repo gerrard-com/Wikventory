@@ -1,26 +1,56 @@
-const sidebar = document.querySelector('#admin-sidebar');
-const sidebarToggle = document.querySelector('[data-sidebar-toggle]');
-const sidebarScrim = document.querySelector('[data-sidebar-scrim]');
+import Chart from 'chart.js/auto';
 
-function setSidebarOpen(isOpen) {
-    if (!sidebar || !sidebarToggle || !sidebarScrim) {
-        return;
-    }
+const canvas = document.querySelector('#borrowing-activity-chart');
+const chartData = document.querySelector('#borrowing-activity-data');
 
-    sidebar.classList.toggle('is-open', isOpen);
-    sidebarScrim.classList.toggle('is-visible', isOpen);
-    sidebarToggle.setAttribute('aria-expanded', String(isOpen));
-    document.body.classList.toggle('sidebar-open', isOpen);
+if (canvas && chartData) {
+    const activity = JSON.parse(chartData.textContent);
+    const lastIndex = activity.length - 1;
+
+    new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: activity.map((month) => month.label),
+            datasets: [{
+                label: 'Jumlah pengajuan',
+                data: activity.map((month) => month.count),
+                backgroundColor: activity.map((month, index) => (
+                    index === lastIndex ? '#f3b54b' : 'rgba(243, 181, 75, 0.28)'
+                )),
+                borderRadius: 6,
+                borderSkipped: false,
+                maxBarThickness: 44,
+            }],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false,
+                },
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false,
+                    },
+                    ticks: {
+                        color: '#696f6b',
+                    },
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: '#e0e3e4',
+                    },
+                    ticks: {
+                        color: '#696f6b',
+                        precision: 0,
+                        stepSize: 1,
+                    },
+                },
+            },
+        },
+    });
 }
-
-sidebarToggle?.addEventListener('click', () => {
-    setSidebarOpen(!sidebar?.classList.contains('is-open'));
-});
-
-sidebarScrim?.addEventListener('click', () => setSidebarOpen(false));
-
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        setSidebarOpen(false);
-    }
-});

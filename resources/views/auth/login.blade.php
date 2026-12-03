@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b0e09">
+    <meta name="theme-color" content="#242320">
     <title>Masuk · Wikventory</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
 <body>
     <main class="login-page">
-        <section class="login-card">
+        <section class="login-showcase" aria-label="Wikventory">
             <a class="login-brand" href="{{ route('login') }}">
                 <span class="login-brand-mark">W</span>
                 <span>
@@ -20,49 +20,86 @@
                 </span>
             </a>
 
-            <div class="login-heading">
-                <h1>Masuk ke akun</h1>
-                <p>Gunakan akun administrator untuk mengelola inventaris sekolah.</p>
+            <div class="login-showcase-content">
+                <p class="login-eyebrow">RUANG KENDALI SARANA SEKOLAH</p>
+                <h1>Semua aset sekolah, <span>dalam kendali.</span></h1>
+                <p>Kelola inventaris dengan lebih rapi, jelas, dan mudah dipantau melalui Wikventory.</p>
+                <div class="login-showcase-tags" aria-hidden="true">
+                    <span>Inventaris</span>
+                    <span>Peminjaman</span>
+                    <span>Pemeliharaan</span>
+                </div>
             </div>
 
-            @if ($errors->any())
-                <div class="login-error" role="alert">
-                    {{ $errors->first() }}
+            <div class="login-showcase-art" aria-hidden="true">
+                <span class="showcase-orbit showcase-orbit-one"></span>
+                <span class="showcase-orbit showcase-orbit-two"></span>
+                <div class="showcase-inventory-card">
+                    <span class="showcase-card-mark">W</span>
+                    <span class="showcase-card-lines">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </span>
+                    <span class="showcase-card-bars">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </span>
                 </div>
-            @endif
+            </div>
 
-            <form method="post" action="{{ route('login.store') }}" class="login-form">
-                @csrf
+            <p class="login-showcase-footer">SMK WIKRAMA BOGOR <span>·</span> WIKVENTORY</p>
+        </section>
 
-                <label for="email">Email</label>
-                <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value="{{ old('email') }}"
-                    autocomplete="username"
-                    required
-                    autofocus
-                >
+        <section class="login-panel">
+            <div class="login-panel-inner">
+                <p class="login-eyebrow login-panel-eyebrow">PORTAL PENGGUNA</p>
+                <div class="login-heading">
+                    <h2>Selamat datang</h2>
+                    <p>Masuk dengan akun Anda untuk melanjutkan.</p>
+                </div>
 
-                <label for="password">Password</label>
-                <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    autocomplete="current-password"
-                    required
-                >
+                @if ($errors->any())
+                    <div class="login-error" role="alert">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
 
-                <label class="remember-option" for="remember">
-                    <input id="remember" name="remember" type="checkbox" value="1">
-                    <span>Ingat saya</span>
-                </label>
+                <form method="post" action="{{ route('login.store') }}" class="login-form">
+                    @csrf
 
-                <button type="submit">Masuk</button>
-            </form>
+                    <label for="nis">NIS</label>
+                    <input
+                        id="nis"
+                        name="nis"
+                        type="text"
+                        value="{{ old('nis') }}"
+                        autocomplete="username"
+                        inputmode="numeric"
+                        placeholder="Masukkan NIS"
+                        required
+                        autofocus
+                    >
 
-            <p class="login-help">Belum punya akun admin? Hubungi pengelola sistem Wikventory.</p>
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
+                    <button type="submit">Masuk</button>
+                </form>
+
+                <p class="login-help">Belum punya akun? Hubungi pengelola sistem Wikventory.</p>
+                <p class="login-panel-footer">Akses khusus pengguna terdaftar</p>
+            </div>
         </section>
     </main>
 </body>

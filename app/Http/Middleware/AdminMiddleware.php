@@ -7,20 +7,18 @@ use Illuminate\Http\Request;
 
 class AdminMiddleware
 {
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next, string ...$roles)
     {
         $user = $request->user();
 
-        if (app()->environment('local') && !$user) {
-            return $next($request);
-        }
-
-        if (!$user) {
+        if (! $user) {
             return redirect()->route('login');
         }
 
-        if ($user->role !== 'admin') {
-            abort(403, 'Akses hanya tersedia untuk administrator.');
+        $allowedRoles = $roles !== [] ? $roles : ['admin'];
+
+        if (! in_array($user->role, $allowedRoles, true)) {
+            abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         return $next($request);

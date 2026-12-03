@@ -9,7 +9,19 @@
         <p>Pantau pengajuan dan status peminjaman barang.</p>
     </section>
 
-    <div class="module-note">Data contoh untuk tampilan awal. Persetujuan dan perubahan status belum terhubung ke database.</div>
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <section class="panel module-panel">
         <div class="module-toolbar">
@@ -21,6 +33,22 @@
         </div>
         <div class="table-scroll">
             <table class="data-table">
+                @php
+                    $statusLabels = [
+                        'pending' => 'Menunggu',
+                        'approved' => 'Disetujui',
+                        'borrowed' => 'Dipinjam',
+                        'returned' => 'Selesai',
+                        'rejected' => 'Ditolak',
+                    ];
+                    $statusClasses = [
+                        'pending' => 'status-warning',
+                        'approved' => 'status-info',
+                        'borrowed' => 'status-primary',
+                        'returned' => 'status-success',
+                        'rejected' => 'status-danger',
+                    ];
+                @endphp
                 <thead>
                     <tr>
                         <th>Kode / Peminjam</th>
@@ -29,19 +57,47 @@
                         <th>Tanggal kembali</th>
                         <th>Keperluan</th>
                         <th>Status</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($borrowings as $borrowing)
+                    @forelse($borrowings as $borrowing)
                         <tr>
-                            <td><strong>{{ $borrowing['code'] }}</strong><span>{{ $borrowing['borrower'] }}</span></td>
-                            <td>{{ $borrowing['item'] }}</td>
-                            <td>{{ $borrowing['borrow_date'] }}</td>
-                            <td>{{ $borrowing['return_date'] }}</td>
-                            <td>{{ $borrowing['purpose'] }}</td>
-                            <td><span class="status-pill {{ $borrowing['status_class'] }}">{{ $borrowing['status'] }}</span></td>
+                            @php
+                                $statusLabel = $statusLabels[$borrowing->status] ?? ucfirst((string) $borrowing->status);
+                                $statusClass = $statusClasses[$borrowing->status] ?? 'status-muted';
+                            @endphp
+                            <td>
+                                <strong>PIN-{{ str_pad((string) $borrowing->id, 4, '0', STR_PAD_LEFT) }}</strong>
+                                <span>{{ $borrowing->user?->name ?? '-' }}</span>
+                            </td>
+                            <td>
+                                @forelse ($borrowing->details as $detail)
+                                    {{ $detail->inventory?->name ?? 'Barang' }} · {{ $detail->quantity }}@unless ($loop->last), @endunless
+                                @empty
+                                    -
+                                @endforelse
+                            </td>
+                            <td>{{ $borrowing->borrow_date?->format('d M Y') ?? '-' }}</td>
+                            <td>{{ $borrowing->return_date?->format('d M Y') ?? '-' }}</td>
+                            <td>{{ $borrowing->purpose ?? '-' }}</td>
+                            <td><span class="status-pill {{ $statusClass }}">{{ $statusLabel }}</span></td>
+                            <td class="text-center">
+                                <a href="{{ route('borrowings.show', $borrowing->id) }}" class="btn btn-sm btn-primary">
+                                    {{ $borrowing->status === 'pending' ? 'Tinjau' : 'Detail' }}
+                                </a>
+                                @if ($borrowing->status === 'pending')
+                                    <form action="{{ route('borrowings.destroy', $borrowing->id) }}" method="POST" style="display:inline" onsubmit="return confirm('Hapus pengajuan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                    </form>
+                                @endif
+                            </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="7" class="empty-state">Belum ada data.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

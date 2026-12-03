@@ -6,8 +6,9 @@
     <meta name="theme-color" content="#0b0e09">
     <title>@yield('title', 'Dashboard Admin') · Wikventory</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap">
     <link rel="stylesheet" href="{{ asset('css/admin-dashboard.css') }}">
+    @vite('resources/js/app.js')
     <script src="{{ asset('js/admin-dashboard.js') }}" defer></script>
 </head>
 <body>

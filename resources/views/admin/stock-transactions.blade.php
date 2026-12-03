@@ -9,9 +9,60 @@
         <p>Pantau riwayat barang masuk dan barang keluar.</p>
     </section>
 
-    <div class="module-note">Data contoh untuk tampilan awal. Transaksi stok belum mengubah jumlah barang.</div>
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <section class="panel module-panel">
+        <h2 class="panel-title">Catat perubahan stok</h2>
+        <form method="POST" action="{{ route('stock-transactions.store') }}" class="borrow-form">
+            @csrf
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="inventory_id">Barang</label>
+                    <select id="inventory_id" name="inventory_id" required>
+                        <option value="">Pilih barang</option>
+                        @foreach ($inventoryOptions as $inventory)
+                            <option value="{{ $inventory->id }}" @selected(old('inventory_id') == $inventory->id)>
+                                {{ $inventory->name }} · stok {{ $inventory->quantity }} {{ $inventory->unit }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="type">Jenis transaksi</label>
+                    <select id="type" name="type" required>
+                        <option value="masuk" @selected(old('type') === 'masuk')>Stok masuk</option>
+                        <option value="keluar" @selected(old('type') === 'keluar')>Stok keluar</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="quantity">Jumlah</label>
+                    <input id="quantity" name="quantity" type="number" min="1" value="{{ old('quantity', 1) }}" required>
+                </div>
+                <div class="form-field">
+                    <label for="description">Keterangan</label>
+                    <input id="description" name="description" value="{{ old('description') }}" maxlength="1000" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px;" @disabled($inventoryOptions->isEmpty())>Simpan transaksi</button>
+            @if ($inventoryOptions->isEmpty())
+                <p class="form-hint">Tambahkan barang inventaris sebelum mencatat transaksi stok.</p>
+            @endif
+        </form>
+
+        <hr style="border:0;border-top:1px solid var(--color-line);margin:24px 0;">
+
         <div class="module-toolbar">
             <label class="search-field">
                 <span>Cari transaksi</span>
@@ -33,17 +84,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($transactions as $transaction)
+                    @forelse($transactions as $transaction)
                         <tr>
-                            <td><strong>{{ $transaction['code'] }}</strong></td>
-                            <td>{{ $transaction['item'] }}</td>
-                            <td><span class="status-pill {{ $transaction['type_class'] }}">{{ $transaction['type'] }}</span></td>
-                            <td>{{ $transaction['quantity'] }} unit</td>
-                            <td>{{ $transaction['user'] }}</td>
-                            <td>{{ $transaction['date'] }}</td>
-                            <td>{{ $transaction['description'] }}</td>
+                            @php
+                                $type = 'Keluar';
+                                $typeClass = 'status-warning';
+
+                                if ($transaction->type === 'masuk') {
+                                    $type = 'Masuk';
+                                    $typeClass = 'status-success';
+                                }
+                            @endphp
+                            <td><strong>STK-{{ str_pad((string) $transaction->id, 4, '0', STR_PAD_LEFT) }}</strong></td>
+                            <td>{{ $transaction->inventory?->name ?? '-' }}</td>
+                            <td><span class="status-pill {{ $typeClass }}">{{ $type }}</span></td>
+                            <td>{{ $transaction->quantity }} unit</td>
+                            <td>{{ $transaction->user?->name ?? '-' }}</td>
+                            <td>{{ $transaction->created_at?->format('d M Y') ?? '-' }}</td>
+                            <td>{{ $transaction->description ?? '-' }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="7" class="empty-state">Belum ada data.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

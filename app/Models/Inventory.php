@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'unit', 'quantity', 'condition_status', 'location'])]
+#[Fillable(['category_id', 'name', 'unit', 'quantity', 'condition_status', 'location', 'person_in_charge', 'description'])]
 class Inventory extends Model
 {
     public function category(): BelongsTo

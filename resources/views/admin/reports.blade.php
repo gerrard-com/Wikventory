@@ -9,10 +9,8 @@
         <p>Ringkasan aktivitas inventaris dan transaksi terbaru.</p>
     </section>
 
-    <div class="module-note">Ringkasan ini menggunakan data contoh dan belum dapat diekspor.</div>
-
     <section class="stats-grid report-stats" aria-label="Ringkasan laporan">
-        @foreach ($reportStatistics as $statistic)
+        @foreach($reportStatistics as $statistic)
             @include('components.admin.stat-card', $statistic)
         @endforeach
     </section>
@@ -40,15 +38,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($reportRows as $row)
+                    @forelse($reportRows as $row)
                         <tr>
-                            <td>{{ $row['date'] }}</td>
-                            <td>{{ $row['activity'] }}</td>
-                            <td>{{ $row['item'] }}</td>
-                            <td>{{ $row['quantity'] }}</td>
-                            <td>{{ $row['user'] }}</td>
+                            @php
+                                $activity = $row->type === 'masuk' ? 'Stok masuk' : 'Stok keluar';
+                                $quantity = ($row->type === 'masuk' ? '+' : '-').$row->quantity;
+                            @endphp
+                            <td>{{ $row->created_at?->format('d M Y') ?? '-' }}</td>
+                            <td>{{ $activity }}</td>
+                            <td>{{ $row->inventory?->name ?? '-' }}</td>
+                            <td>{{ $quantity }}</td>
+                            <td>{{ $row->user?->name ?? '-' }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="5" class="empty-state">Belum ada data.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

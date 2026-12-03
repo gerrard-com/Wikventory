@@ -15,27 +15,17 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'nis' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
-        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials)) {
             return redirect()->route('login')
-                ->withErrors(['email' => 'Email atau password salah, atau akun tidak memiliki akses admin.'])
-                ->withInput($request->only('email'));
+                ->withErrors(['nis' => 'NIS atau password salah.'])
+                ->withInput($request->only('nis'));
         }
 
         $request->session()->regenerate();
-
-        if (Auth::user()->role !== 'admin') {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('login')
-                ->withErrors(['email' => 'Email atau password salah, atau akun tidak memiliki akses admin.'])
-                ->withInput($request->only('email'));
-        }
 
         return redirect()->intended(route('home'));
     }

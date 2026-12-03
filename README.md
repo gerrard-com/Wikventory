@@ -21,18 +21,17 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Admin login setup
+## Login setup
 
-Set `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in `.env`, then run the database seeder after the migrations:
+Set `ADMIN_NAME`, `ADMIN_NIS`, and optionally `ADMIN_EMAIL`/`ADMIN_PASSWORD` in `.env`, then run the database seeder after the migrations:
 
 ```sh
 php artisan db:seed
 ```
 
-The seeder creates or updates the administrator account without storing a default password in the project.
+Login uses **NIS** as the username. By default, the initial password is the same as the user's NIS unless `ADMIN_PASSWORD` is set for the admin account.
 
-Open `/login` to sign in. Only accounts with the `admin` role can access the admin pages.
-In the `local` environment, admin pages can also be viewed without signing in as a development preview. This preview is not enabled in other environments.
+Open `/login` to sign in. Access to admin management pages is controlled by role (`admin`, `guru_pembimbing`, `guru`).
 
 ## Learning Laravel
 

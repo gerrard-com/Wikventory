@@ -7,9 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['user_id', 'borrow_date', 'return_date', 'purpose', 'status', 'approved_by'])]
+#[Fillable(['user_id', 'borrow_date', 'return_date', 'purpose', 'status', 'rejection_reason', 'approved_by'])]
 class Borrowing extends Model
 {
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'borrow_date' => 'date',
+            'return_date' => 'date',
+        ];
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
